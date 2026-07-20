@@ -1,0 +1,16 @@
+{
+  "name": "saucedemo-pom-js",
+  "version": "1.0.0",
+  "description": "Production-quality Page Object Model framework for SauceDemo (JavaScript)",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "keywords": ["playwright", "pom", "saucedemo", "qa-automation"],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  }
+}

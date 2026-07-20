@@ -1,0 +1,11 @@
+"""Playwright Python login smoke — requires: pip install pytest-playwright && playwright install"""
+import re
+from playwright.sync_api import Page, expect
+
+
+def test_saucedemo_login(page: Page):
+    page.goto("https://www.saucedemo.com")
+    page.get_by_placeholder("Username").fill("standard_user")
+    page.get_by_placeholder("Password").fill("secret_sauce")
+    page.get_by_role("button", name="Login").click()
+    expect(page).to_have_url(re.compile(r".*inventory\.html"))

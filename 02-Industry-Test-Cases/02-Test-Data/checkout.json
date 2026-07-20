@@ -1,0 +1,67 @@
+{
+  "$schema": "https://saucedemo.com/checkout.schema.json",
+  "note": "Tax on SauceDemo is calculated at ~8% of the item subtotal, rounded to 2 decimals. Total = Subtotal + Tax. There is no shipping line item.",
+  "taxRateApprox": 0.08,
+  "validCustomerInfo": [
+    {
+      "case": "standardValidInfo",
+      "firstName": "John",
+      "lastName": "Doe",
+      "postalCode": "94107",
+      "usedInTestCases": ["TC-030", "TC-034", "TC-035", "TC-048", "TC-050"]
+    },
+    {
+      "case": "internationalPostalCode",
+      "firstName": "Aditi",
+      "lastName": "Rao",
+      "postalCode": "SW1A 1AA",
+      "usedInTestCases": ["TC-049"]
+    }
+  ],
+  "invalidCustomerInfo": [
+    {
+      "case": "missingFirstName",
+      "firstName": "",
+      "lastName": "Doe",
+      "postalCode": "94107",
+      "expectedError": "Error: First Name is required",
+      "usedInTestCases": ["TC-031"]
+    },
+    {
+      "case": "missingLastName",
+      "firstName": "John",
+      "lastName": "",
+      "postalCode": "94107",
+      "expectedError": "Error: Last Name is required",
+      "usedInTestCases": ["TC-032"]
+    },
+    {
+      "case": "missingPostalCode",
+      "firstName": "John",
+      "lastName": "Doe",
+      "postalCode": "",
+      "expectedError": "Error: Postal Code is required",
+      "usedInTestCases": ["TC-033"]
+    }
+  ],
+  "priceAssertions": {
+    "singleItemCart": {
+      "items": ["Sauce Labs Backpack"],
+      "subtotal": 29.99,
+      "tax": 2.40,
+      "total": 32.39
+    },
+    "multiItemCart": {
+      "items": ["Sauce Labs Backpack", "Sauce Labs Bike Light", "Sauce Labs Onesie"],
+      "subtotal": 47.97,
+      "tax": 3.84,
+      "total": 51.81
+    }
+  },
+  "orderConfirmation": {
+    "heading": "Thank you for your order!",
+    "subText": "Your order has been dispatched, and will arrive just as fast as the pony can get there!",
+    "backButtonLabel": "Back Home",
+    "backButtonNavigatesTo": "/inventory.html"
+  }
+}

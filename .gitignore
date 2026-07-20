@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.pnp.*
+.yarn/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Playwright / test artifacts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+**/screenshots/
+**/videos/
+**/traces/
+**/allure-results/
+**/allure-report/
+**/reports/html/
+**/reports/json/
+**/reports/junit/
+*.webm
+*.zip
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+secrets/
+
+# IDE / OS
+.idea/
+.vscode/
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Build / coverage
+dist/
+build/
+coverage/
+.nyc_output/
+*.log
+npm-debug.log*
+
+# Local scratch
+.tmp/
+.temp/
+*.local
