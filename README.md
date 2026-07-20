@@ -2,6 +2,12 @@
 
 A professional, open-source learning academy that takes you from **absolute beginner** to **industry-ready QA automation** using JavaScript, Playwright, API testing, Python, SQL, Git, CI/CD, and AI-assisted workflows.
 
+**Share this repo (learning curriculum):** https://github.com/rajeshaiengineer-code/qaautomation_academy
+
+**Live demo product (separate repo):** https://github.com/rajeshaiengineer-code/AI-QA-PLATFORM
+
+> These two repositories are intentionally separate: this academy is for learning and code reference; AI-QA-PLATFORM is the live product demo.
+
 > **Current delivery status:** All phases Complete. See [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) and [17-Documentation/phase-plan.md](17-Documentation/phase-plan.md).
 
 ---
