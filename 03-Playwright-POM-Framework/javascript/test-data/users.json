@@ -1,0 +1,41 @@
+{
+  "baseUrl": "https://www.saucedemo.com",
+  "sharedPassword": "secret_sauce",
+  "users": [
+    {
+      "username": "standard_user",
+      "password": "secret_sauce",
+      "role": "baseline"
+    },
+    {
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "role": "negative"
+    },
+    {
+      "username": "problem_user",
+      "password": "secret_sauce",
+      "role": "bug-detection"
+    }
+  ],
+  "invalidCredentials": [
+    {
+      "case": "wrong_password",
+      "username": "standard_user",
+      "password": "wrong_password",
+      "expectedError": "Epic sadface: Username and password do not match any user in this service"
+    },
+    {
+      "case": "empty_username",
+      "username": "",
+      "password": "secret_sauce",
+      "expectedError": "Epic sadface: Username is required"
+    },
+    {
+      "case": "empty_password",
+      "username": "standard_user",
+      "password": "",
+      "expectedError": "Epic sadface: Password is required"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://saucedemo.com/products.schema.json",
+  "note": "Prices and names are the standard seed catalog on https://www.saucedemo.com/inventory.html. `dataTestSlug` is the suffix SauceDemo uses in data-test attributes, e.g. [data-test='add-to-cart-sauce-labs-backpack'].",
+  "defaultSortOrder": "az",
+  "sortOptions": [
+    { "label": "Name (A to Z)", "value": "az" },
+    { "label": "Name (Z to A)", "value": "za" },
+    { "label": "Price (low to high)", "value": "lohi" },
+    { "label": "Price (high to low)", "value": "hilo" }
+  ],
+  "products": [
+    {
+      "id": 4,
+      "name": "Sauce Labs Backpack",
+      "price": 29.99,
+      "dataTestSlug": "sauce-labs-backpack",
+      "descriptionSnippet": "carry.allTheThings() with the sleek, streamlined Sly Pack"
+    },
+    {
+      "id": 0,
+      "name": "Sauce Labs Bike Light",
+      "price": 9.99,
+      "dataTestSlug": "sauce-labs-bike-light",
+      "descriptionSnippet": "A red light isn't the desired state in testing"
+    },
+    {
+      "id": 1,
+      "name": "Sauce Labs Bolt T-Shirt",
+      "price": 15.99,
+      "dataTestSlug": "sauce-labs-bolt-t-shirt",
+      "descriptionSnippet": "Get your testing superhero on with the Sauce Labs bolt T-shirt"
+    },
+    {
+      "id": 5,
+      "name": "Sauce Labs Fleece Jacket",
+      "price": 49.99,
+      "dataTestSlug": "sauce-labs-fleece-jacket",
+      "descriptionSnippet": "It's not every day that you come across a midweight quarter-zip"
+    },
+    {
+      "id": 2,
+      "name": "Sauce Labs Onesie",
+      "price": 7.99,
+      "dataTestSlug": "sauce-labs-onesie",
+      "descriptionSnippet": "Rib snap infant onesie for the junior automation engineer"
+    },
+    {
+      "id": 3,
+      "name": "Test.allTheThings() T-Shirt (Red)",
+      "price": 15.99,
+      "dataTestSlug": "test.allthethings()-t-shirt-(red)",
+      "descriptionSnippet": "This classic Sauce Labs t-shirt is perfect to wear when cozying up"
+    }
+  ],
+  "sampleCartBundles": [
+    {
+      "name": "singleItemCart",
+      "items": ["Sauce Labs Backpack"],
+      "expectedSubtotal": 29.99,
+      "usedInTestCases": ["TC-012", "TC-025", "TC-030", "TC-034", "TC-035", "TC-048"]
+    },
+    {
+      "name": "multiItemCart",
+      "items": ["Sauce Labs Backpack", "Sauce Labs Bike Light", "Sauce Labs Onesie"],
+      "expectedSubtotal": 47.97,
+      "usedInTestCases": ["TC-013", "TC-015", "TC-028", "TC-047", "TC-048", "TC-049"]
+    }
+  ]
+}

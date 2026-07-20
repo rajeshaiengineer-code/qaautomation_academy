@@ -1,0 +1,22 @@
+{
+  "name": "saucedemo-bdd-ts",
+  "version": "1.0.0",
+  "description": "BDD Cucumber + Playwright framework for SauceDemo (TypeScript)",
+  "type": "module",
+  "scripts": {
+    "test": "cucumber-js --import tsx",
+    "test:headed": "HEADED=true cucumber-js --import tsx",
+    "test:smoke": "cucumber-js --import tsx --tags @smoke",
+    "test:checkout": "cucumber-js --import tsx --tags @checkout",
+    "report": "open reports/cucumber-report.html"
+  },
+  "keywords": ["cucumber", "bdd", "playwright", "typescript", "saucedemo"],
+  "license": "MIT",
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "@playwright/test": "^1.51.0",
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

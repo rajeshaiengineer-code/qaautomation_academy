@@ -1,0 +1,10 @@
+# Playwright Docker sample — pin version to match package.json
+FROM mcr.microsoft.com/playwright:v1.49.0-jammy
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+
+# Run tests; mount test-results externally in CI
+CMD ["npx", "playwright", "test", "--reporter=html"]

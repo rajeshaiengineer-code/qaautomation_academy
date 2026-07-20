@@ -1,0 +1,19 @@
+{
+  "name": "saucedemo-bdd-js",
+  "version": "1.0.0",
+  "description": "BDD Cucumber + Playwright framework for SauceDemo (JavaScript)",
+  "type": "module",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:headed": "HEADED=true cucumber-js",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:checkout": "cucumber-js --tags @checkout",
+    "report": "open reports/cucumber-report.html"
+  },
+  "keywords": ["cucumber", "bdd", "playwright", "saucedemo"],
+  "license": "MIT",
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "@playwright/test": "^1.51.0"
+  }
+}

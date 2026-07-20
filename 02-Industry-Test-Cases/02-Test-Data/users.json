@@ -1,0 +1,94 @@
+{
+  "$schema": "https://saucedemo.com/users.schema.json",
+  "baseUrl": "https://www.saucedemo.com",
+  "sharedPassword": "secret_sauce",
+  "description": "All SauceDemo seed accounts share the same password. Only the username changes the app's behavior after login.",
+  "users": [
+    {
+      "username": "standard_user",
+      "password": "secret_sauce",
+      "role": "baseline",
+      "behavior": "Logs in normally with no defects. Use as the default happy-path account for every module.",
+      "usedInTestCases": ["TC-001", "TC-011", "TC-012", "TC-013", "TC-017", "TC-021", "TC-025", "TC-030", "TC-035", "TC-038", "TC-042", "TC-044", "TC-045", "TC-048", "TC-050"]
+    },
+    {
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "role": "negative",
+      "behavior": "Account is blocked at the backend. Login always fails with 'Epic sadface: Sorry, this user has been locked out.'",
+      "usedInTestCases": ["TC-002", "TC-050"]
+    },
+    {
+      "username": "problem_user",
+      "password": "secret_sauce",
+      "role": "bug-detection",
+      "behavior": "Logs in successfully but exposes known UI bugs: identical/broken product images, and the last item is always added when 'Add to cart' is clicked regardless of which button was pressed.",
+      "usedInTestCases": ["TC-008", "TC-016"]
+    },
+    {
+      "username": "performance_glitch_user",
+      "password": "secret_sauce",
+      "role": "performance",
+      "behavior": "Logs in successfully but the app is artificially slowed (multi-second delay) after submitting the login form. Useful for teaching explicit waits vs. fixed timeouts.",
+      "usedInTestCases": ["TC-009"]
+    },
+    {
+      "username": "error_user",
+      "password": "secret_sauce",
+      "role": "bug-detection",
+      "behavior": "Logs in successfully but throws JS errors during later interactions (e.g. removing certain cart items, checkout form fields not fully editable).",
+      "usedInTestCases": ["TC-010"]
+    },
+    {
+      "username": "visual_user",
+      "password": "secret_sauce",
+      "role": "visual-regression",
+      "behavior": "Logs in successfully but renders with subtle CSS/layout differences (spacing, font). Intended for visual regression / screenshot comparison practice.",
+      "usedInTestCases": ["TC-010", "TC-049"]
+    }
+  ],
+  "invalidCredentials": [
+    {
+      "case": "wrong_password",
+      "username": "standard_user",
+      "password": "wrong_password",
+      "expectedError": "Epic sadface: Username and password do not match any user in this service",
+      "usedInTestCases": ["TC-003"]
+    },
+    {
+      "case": "unregistered_username",
+      "username": "not_a_real_user",
+      "password": "secret_sauce",
+      "expectedError": "Epic sadface: Username and password do not match any user in this service",
+      "usedInTestCases": ["TC-004"]
+    },
+    {
+      "case": "empty_username",
+      "username": "",
+      "password": "secret_sauce",
+      "expectedError": "Epic sadface: Username is required",
+      "usedInTestCases": ["TC-005"]
+    },
+    {
+      "case": "empty_password",
+      "username": "standard_user",
+      "password": "",
+      "expectedError": "Epic sadface: Password is required",
+      "usedInTestCases": ["TC-006"]
+    },
+    {
+      "case": "both_empty",
+      "username": "",
+      "password": "",
+      "expectedError": "Epic sadface: Username is required",
+      "usedInTestCases": ["TC-007"]
+    },
+    {
+      "case": "sql_injection_attempt",
+      "username": "' OR '1'='1",
+      "password": "' OR '1'='1",
+      "expectedError": "Epic sadface: Username and password do not match any user in this service",
+      "usedInTestCases": ["TC-045"]
+    }
+  ]
+}
